@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <meta name="generator" content="Docutils: https://docutils.sourceforge.io/" />
-<title>Italy - E-invoicing - Testo Unico IVA references</title>
+<title>README.rst</title>
 <style type="text/css">
 
 /*
@@ -374,7 +374,7 @@ ul.auto-toc {
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !! source digest: sha256:2075595018c5b5c294e5d0434ed124fe7ae49cba8f96e50f1fa536d4ea59df95
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
-<p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Beta" src="https://img.shields.io/badge/maturity-Beta-yellow.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/agpl-3.0-standalone.html"><img alt="License: AGPL-3" src="https://img.shields.io/badge/license-AGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/OCA/l10n-italy/tree/18.0/l10n_it_edi_tu_iva"><img alt="OCA/l10n-italy" src="https://img.shields.io/badge/github-OCA%2Fl10n--italy-lightgray.png?logo=github" /></a> <a class="reference external image-reference" href="https://translation.odoo-community.org/projects/l10n-italy-18-0/l10n-italy-18-0-l10n_it_edi_tu_iva"><img alt="Translate me on Weblate" src="https://img.shields.io/badge/weblate-Translate%20me-F47D42.png" /></a> <a class="reference external image-reference" href="https://runboat.odoo-community.org/builds?repo=OCA/l10n-italy&amp;target_branch=18.0"><img alt="Try me on Runboat" src="https://img.shields.io/badge/runboat-Try%20me-875A7B.png" /></a></p>
+<p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Beta" src="https://img.shields.io/badge/maturity-Beta-yellow.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/agpl-3.0-standalone.html"><img alt="License: AGPL-3" src="https://img.shields.io/badge/license-AGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/OCA/l10n-italy/tree/19.0/l10n_it_edi_tu_iva"><img alt="OCA/l10n-italy" src="https://img.shields.io/badge/github-OCA%2Fl10n--italy-lightgray.png?logo=github" /></a> <a class="reference external image-reference" href="https://translation.odoo-community.org/projects/l10n-italy-19-0/l10n-italy-19-0-l10n_it_edi_tu_iva"><img alt="Translate me on Weblate" src="https://img.shields.io/badge/weblate-Translate%20me-F47D42.png" /></a> <a class="reference external image-reference" href="https://runboat.odoo-community.org/builds?repo=OCA/l10n-italy&amp;target_branch=19.0"><img alt="Try me on Runboat" src="https://img.shields.io/badge/runboat-Try%20me-875A7B.png" /></a></p>
 <p><strong>English</strong></p>
 <p>From 1 January 2027 the VAT provisions of the D.P.R. 633/1972, the D.L.
 331/1993 and the D.L. 41/1995 are replaced by the Testo Unico IVA
@@ -610,21 +610,21 @@ database e questa parte del modulo serve ancora dopo il 2026.</p>
 <p>Install the module and issue the invoices as usual: the reference of the
 electronic invoice is chosen by the date of the document.</p>
 <ul class="simple">
-<li>an invoice dated up to 31/12/2026 cites the reference kept in the <em>Law
-Reference until 2026</em> field of the tax, so the D.P.R. 633/1972, even
-when it is issued in 2027;</li>
+<li>an invoice dated up to 31/12/2026 cites the reference kept in the
+<em>Law Reference until 2026</em> field of the tax, so the D.P.R. 633/1972,
+even when it is issued in 2027;</li>
 <li>an invoice dated from 01/01/2027 cites the law reference of the tax,
 which now cites the Testo Unico IVA, and the note of the fiscal
 position is printed on the PDF with the Testo Unico IVA citations too
 (e.g. art. 64, c. 6, lett. a) instead of art. 17, c. 6, lett. a) of
 the D.P.R. 633/1972);</li>
-<li>a credit note cites the reference of its own date: a credit note dated
-2027 for a 2026 invoice cites the Testo Unico IVA, because the new
-references are recommended in the documents issued from 1 January
+<li>a credit note cites the reference of its own date: a credit note
+dated 2027 for a 2026 invoice cites the Testo Unico IVA, because the
+new references are recommended in the documents issued from 1 January
 2027, also when they refer to operations of 2026;</li>
-<li>a tax created by the user cites the law reference set on it from 2027:
-fill the <em>Law Reference until 2026</em> field too if the tax is used on
-documents dated up to 2026.</li>
+<li>a tax created by the user cites the law reference set on it from
+2027: fill the <em>Law Reference until 2026</em> field too if the tax is
+used on documents dated up to 2026.</li>
 </ul>
 <p>The new citations are recommended from 1 January 2027, while the
 technical specifications 1.10 can be used from 11 January: the module
@@ -656,8 +656,9 @@ Unico IVA (ad es. art. 64, c. 6, lett. a) invece di art. 17, c. 6,
 lett. a) del D.P.R. 633/1972);</li>
 <li>una nota di credito cita il riferimento della propria data: una nota
 di credito datata 2027 per una fattura del 2026 cita il Testo Unico
-IVA, perché i nuovi riferimenti sono raccomandati nei documenti emessi
-dal 1° gennaio 2027, anche quando riguardano operazioni del 2026;</li>
+IVA, perché i nuovi riferimenti sono raccomandati nei documenti
+emessi dal 1° gennaio 2027, anche quando riguardano operazioni del
+2026;</li>
 <li>un’imposta creata dall’utente cita dal 2027 il riferimento normativo
 impostato su di essa: compilare anche il campo <em>Law Reference until
 2026</em> se l’imposta viene usata su documenti datati fino al 2026.</li>
@@ -685,7 +686,7 @@ fiscale stampata nel PDF.</p>
 <p>Bugs are tracked on <a class="reference external" href="https://github.com/OCA/l10n-italy/issues">GitHub Issues</a>.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
-<a class="reference external" href="https://github.com/OCA/l10n-italy/issues/new?body=module:%20l10n_it_edi_tu_iva%0Aversion:%2018.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**">feedback</a>.</p>
+<a class="reference external" href="https://github.com/OCA/l10n-italy/issues/new?body=module:%20l10n_it_edi_tu_iva%0Aversion:%2019.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**">feedback</a>.</p>
 <p>Do not contact contributors directly about support or help with technical issues.</p>
 </div>
 <div class="section" id="credits">
@@ -705,7 +706,7 @@ If you spotted it first, help us to smash it by providing a detailed and welcome
 <p>OCA, or the Odoo Community Association, is a nonprofit organization whose
 mission is to support the collaborative development of Odoo features and
 promote its widespread use.</p>
-<p>This module is part of the <a class="reference external" href="https://github.com/OCA/l10n-italy/tree/18.0/l10n_it_edi_tu_iva">OCA/l10n-italy</a> project on GitHub.</p>
+<p>This module is part of the <a class="reference external" href="https://github.com/OCA/l10n-italy/tree/19.0/l10n_it_edi_tu_iva">OCA/l10n-italy</a> project on GitHub.</p>
 <p>You are welcome to contribute. To learn how please visit <a class="reference external" href="https://odoo-community.org/page/Contribute">https://odoo-community.org/page/Contribute</a>.</p>
 </div>
 </div>

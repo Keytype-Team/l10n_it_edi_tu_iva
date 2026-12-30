@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from odoo import api, fields, models
+from odoo.tools import html2plaintext
 
 #: Reference to cite in ``RiferimentoNormativo`` for each exoneration code, from
 #: the D.P.R. 633/1972 to the Testo Unico IVA, transcribed from the articles and
@@ -58,8 +59,8 @@ class AccountTax(models.Model):
             self.company_id.account_fiscal_country_id.code == "IT"
             and reference_date >= start_date
         ):
-            return self.l10n_it_law_reference
-        return self.l10n_it_law_reference_until_2026 or self.l10n_it_law_reference
+            return self.invoice_legal_notes
+        return self.l10n_it_law_reference_until_2026 or self.invoice_legal_notes
 
     def _l10n_it_tu_iva_get_tu_iva_reference(self):
         """Testo Unico IVA reference replacing the law reference of the tax.
@@ -73,7 +74,7 @@ class AccountTax(models.Model):
         reference = TU_IVA_REFERENCES.get(self.l10n_it_exempt_reason)
         if not reference:
             return None
-        wording = self.l10n_it_law_reference or self.name
+        wording = html2plaintext(self.invoice_legal_notes) or self.name
         if wording and "10/2026" in wording:
             return None
         return reference
@@ -105,11 +106,11 @@ class AccountTax(models.Model):
             reference = tax._l10n_it_tu_iva_get_tu_iva_reference()
             if not reference:
                 continue
-            values = {"l10n_it_law_reference": reference}
+            values = {"invoice_legal_notes": reference}
             # The wording used before 2027 is copied once: a copy already there,
             # written by a previous run or by the user, is never overwritten.
             if not tax.l10n_it_law_reference_until_2026:
                 values["l10n_it_law_reference_until_2026"] = (
-                    tax.l10n_it_law_reference or tax.name
+                    html2plaintext(tax.invoice_legal_notes) or tax.name
                 )
             tax.write(values)

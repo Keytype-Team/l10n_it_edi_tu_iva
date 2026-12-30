@@ -21,13 +21,13 @@ Italy - E-invoicing - Testo Unico IVA references
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fl10n--italy-lightgray.png?logo=github
-    :target: https://github.com/OCA/l10n-italy/tree/18.0/l10n_it_edi_tu_iva
+    :target: https://github.com/OCA/l10n-italy/tree/19.0/l10n_it_edi_tu_iva
     :alt: OCA/l10n-italy
 .. |badge4| image:: https://img.shields.io/badge/weblate-Translate%20me-F47D42.png
-    :target: https://translation.odoo-community.org/projects/l10n-italy-18-0/l10n-italy-18-0-l10n_it_edi_tu_iva
+    :target: https://translation.odoo-community.org/projects/l10n-italy-19-0/l10n-italy-19-0-l10n_it_edi_tu_iva
     :alt: Translate me on Weblate
 .. |badge5| image:: https://img.shields.io/badge/runboat-Try%20me-875A7B.png
-    :target: https://runboat.odoo-community.org/builds?repo=OCA/l10n-italy&target_branch=18.0
+    :target: https://runboat.odoo-community.org/builds?repo=OCA/l10n-italy&target_branch=19.0
     :alt: Try me on Runboat
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
@@ -299,21 +299,21 @@ Usage
 Install the module and issue the invoices as usual: the reference of the
 electronic invoice is chosen by the date of the document.
 
-- an invoice dated up to 31/12/2026 cites the reference kept in the *Law
-  Reference until 2026* field of the tax, so the D.P.R. 633/1972, even
-  when it is issued in 2027;
-- an invoice dated from 01/01/2027 cites the law reference of the tax,
-  which now cites the Testo Unico IVA, and the note of the fiscal
-  position is printed on the PDF with the Testo Unico IVA citations too
-  (e.g. art. 64, c. 6, lett. a) instead of art. 17, c. 6, lett. a) of
-  the D.P.R. 633/1972);
-- a credit note cites the reference of its own date: a credit note dated
-  2027 for a 2026 invoice cites the Testo Unico IVA, because the new
-  references are recommended in the documents issued from 1 January
-  2027, also when they refer to operations of 2026;
-- a tax created by the user cites the law reference set on it from 2027:
-  fill the *Law Reference until 2026* field too if the tax is used on
-  documents dated up to 2026.
+-  an invoice dated up to 31/12/2026 cites the reference kept in the
+   *Law Reference until 2026* field of the tax, so the D.P.R. 633/1972,
+   even when it is issued in 2027;
+-  an invoice dated from 01/01/2027 cites the law reference of the tax,
+   which now cites the Testo Unico IVA, and the note of the fiscal
+   position is printed on the PDF with the Testo Unico IVA citations too
+   (e.g. art. 64, c. 6, lett. a) instead of art. 17, c. 6, lett. a) of
+   the D.P.R. 633/1972);
+-  a credit note cites the reference of its own date: a credit note
+   dated 2027 for a 2026 invoice cites the Testo Unico IVA, because the
+   new references are recommended in the documents issued from 1 January
+   2027, also when they refer to operations of 2026;
+-  a tax created by the user cites the law reference set on it from
+   2027: fill the *Law Reference until 2026* field too if the tax is
+   used on documents dated up to 2026.
 
 The new citations are recommended from 1 January 2027, while the
 technical specifications 1.10 can be used from 11 January: the module
@@ -339,21 +339,22 @@ printed on the PDF changes.
 Installare il modulo ed emettere le fatture come sempre: il riferimento
 della fattura elettronica viene scelto in base alla data del documento.
 
-- una fattura datata fino al 31/12/2026 cita il riferimento conservato
-  nel campo *Law Reference until 2026* dell'imposta, quindi il D.P.R.
-  633/1972, anche se emessa nel 2027;
-- una fattura datata dal 01/01/2027 cita il riferimento normativo
-  dell'imposta, che ora cita il Testo Unico IVA, e la nota della
-  posizione fiscale viene stampata nel PDF con i riferimenti del Testo
-  Unico IVA (ad es. art. 64, c. 6, lett. a) invece di art. 17, c. 6,
-  lett. a) del D.P.R. 633/1972);
-- una nota di credito cita il riferimento della propria data: una nota
-  di credito datata 2027 per una fattura del 2026 cita il Testo Unico
-  IVA, perché i nuovi riferimenti sono raccomandati nei documenti emessi
-  dal 1° gennaio 2027, anche quando riguardano operazioni del 2026;
-- un'imposta creata dall'utente cita dal 2027 il riferimento normativo
-  impostato su di essa: compilare anche il campo *Law Reference until
-  2026* se l'imposta viene usata su documenti datati fino al 2026.
+-  una fattura datata fino al 31/12/2026 cita il riferimento conservato
+   nel campo *Law Reference until 2026* dell'imposta, quindi il D.P.R.
+   633/1972, anche se emessa nel 2027;
+-  una fattura datata dal 01/01/2027 cita il riferimento normativo
+   dell'imposta, che ora cita il Testo Unico IVA, e la nota della
+   posizione fiscale viene stampata nel PDF con i riferimenti del Testo
+   Unico IVA (ad es. art. 64, c. 6, lett. a) invece di art. 17, c. 6,
+   lett. a) del D.P.R. 633/1972);
+-  una nota di credito cita il riferimento della propria data: una nota
+   di credito datata 2027 per una fattura del 2026 cita il Testo Unico
+   IVA, perché i nuovi riferimenti sono raccomandati nei documenti
+   emessi dal 1° gennaio 2027, anche quando riguardano operazioni del
+   2026;
+-  un'imposta creata dall'utente cita dal 2027 il riferimento normativo
+   impostato su di essa: compilare anche il campo *Law Reference until
+   2026* se l'imposta viene usata su documenti datati fino al 2026.
 
 I nuovi riferimenti sono raccomandati dal 1° gennaio 2027, mentre le
 specifiche tecniche 1.10 sono utilizzabili dall'11 gennaio: il modulo
@@ -381,7 +382,7 @@ Bug Tracker
 Bugs are tracked on `GitHub Issues <https://github.com/OCA/l10n-italy/issues>`_.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
-`feedback <https://github.com/OCA/l10n-italy/issues/new?body=module:%20l10n_it_edi_tu_iva%0Aversion:%2018.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
+`feedback <https://github.com/OCA/l10n-italy/issues/new?body=module:%20l10n_it_edi_tu_iva%0Aversion:%2019.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
 
 Do not contact contributors directly about support or help with technical issues.
 
@@ -391,7 +392,7 @@ Credits
 Contributors
 ------------
 
-- Odoo Community Association (OCA)
+-  Odoo Community Association (OCA)
 
 Maintainers
 -----------
@@ -406,6 +407,6 @@ OCA, or the Odoo Community Association, is a nonprofit organization whose
 mission is to support the collaborative development of Odoo features and
 promote its widespread use.
 
-This module is part of the `OCA/l10n-italy <https://github.com/OCA/l10n-italy/tree/18.0/l10n_it_edi_tu_iva>`_ project on GitHub.
+This module is part of the `OCA/l10n-italy <https://github.com/OCA/l10n-italy/tree/19.0/l10n_it_edi_tu_iva>`_ project on GitHub.
 
 You are welcome to contribute. To learn how please visit https://odoo-community.org/page/Contribute.

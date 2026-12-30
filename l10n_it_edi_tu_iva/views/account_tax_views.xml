@@ -10,7 +10,7 @@
             <!-- The law reference of the tax cites the Testo Unico IVA from
                  2027, the reference used before is kept next to it for the
                  documents dated up to 2026. -->
-            <xpath expr="//field[@name='l10n_it_law_reference']" position="after">
+            <xpath expr="//field[@name='invoice_legal_notes']" position="after">
                 <field
                     name="l10n_it_law_reference_until_2026"
                     invisible="amount_type == 'group'"

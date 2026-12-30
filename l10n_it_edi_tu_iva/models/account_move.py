@@ -13,10 +13,8 @@ TU_IVA_START_DATE = date(2027, 1, 1)
 TU_IVA_NOTE_REFERENCES = {
     # intra
     (
-        "Article 17, Paragraph 2 of Presidential Decree No. 633 dated "
-        "October 26, 1972"
-    ): "Article 64, Paragraph 2, of Legislative Decree No. 10 dated "
-    "January 19, 2026",
+        "Article 17, Paragraph 2 of Presidential Decree No. 633 dated October 26, 1972"
+    ): "Article 64, Paragraph 2, of Legislative Decree No. 10 dated January 19, 2026",
     "art. 17, comma 2 del DPR 26/10/1972 n. 633": (
         "art. 64, comma 2, del D.Lgs. 10/2026"
     ),
@@ -103,5 +101,5 @@ class AccountMove(models.Model):
             return res
         reference = tax_data["tax"].l10n_it_law_reference_until_2026
         if reference:
-            res["l10n_it_law_reference"] = reference
+            res["invoice_legal_notes"] = reference
         return res

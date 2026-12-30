@@ -7,6 +7,7 @@ from lxml import etree
 
 from odoo import Command
 from odoo.tests import tagged
+from odoo.tools import html2plaintext
 
 from odoo.addons.l10n_it_edi.tests.common import TestItEdi
 from odoo.addons.l10n_it_edi_tu_iva.hooks import post_init_hook
@@ -14,7 +15,7 @@ from odoo.addons.l10n_it_edi_tu_iva.hooks import post_init_hook
 OLD_N1_REFERENCE = "Art. 15 DPR 633/1972"
 NEW_N1_REFERENCE = "Art. 29, c. 1, D.Lgs. 10/2026"
 OLD_N21_REFERENCE = "Art. 7ter, DPR 633/1972"
-OLD_N7_REFERENCE = "Fuori dall'Unione Europea"
+OLD_N7_REFERENCE = "Art. 74-sexies DPR 633/1972"
 
 
 @tagged("post_install_l10n", "post_install", "-at_install")
@@ -72,7 +73,7 @@ class TestTuIvaReference(TestItEdi):
                     "amount_type": "percent",
                     "type_tax_use": "sale",
                     "l10n_it_exempt_reason": "N2.2",
-                    "l10n_it_law_reference": "Custom reference",
+                    "invoice_legal_notes": "Custom reference",
                     **values,
                 }
             )
@@ -94,13 +95,21 @@ class TestTuIvaReference(TestItEdi):
 
     def test_chart_load_updates_the_law_reference(self):
         """The references of the Italian chart move to the Testo Unico IVA."""
-        self.assertEqual(self.tax_n1.l10n_it_law_reference, NEW_N1_REFERENCE)
+        self.assertEqual(
+            html2plaintext(self.tax_n1.invoice_legal_notes), NEW_N1_REFERENCE
+        )
         self.assertEqual(self.tax_n1.l10n_it_law_reference_until_2026, OLD_N1_REFERENCE)
-        self.assertEqual(self.tax_n21.l10n_it_law_reference, OLD_N21_REFERENCE)
+        self.assertEqual(
+            html2plaintext(self.tax_n21.invoice_legal_notes), OLD_N21_REFERENCE
+        )
         self.assertFalse(self.tax_n21.l10n_it_law_reference_until_2026)
-        self.assertEqual(self.tax_n22.l10n_it_law_reference, OLD_N7_REFERENCE)
+        self.assertEqual(
+            html2plaintext(self.tax_n22.invoice_legal_notes), OLD_N7_REFERENCE
+        )
         self.assertFalse(self.tax_n22.l10n_it_law_reference_until_2026)
-        self.assertEqual(self.tax_n7.l10n_it_law_reference, OLD_N7_REFERENCE)
+        self.assertEqual(
+            html2plaintext(self.tax_n7.invoice_legal_notes), OLD_N7_REFERENCE
+        )
         self.assertFalse(self.tax_n7.l10n_it_law_reference_until_2026)
 
     def test_reference_before_2027(self):
@@ -155,7 +164,7 @@ class TestTuIvaReference(TestItEdi):
             (self.tax_n7, OLD_N7_REFERENCE),
             (self.tax_n65, old_n65_reference),
         ):
-            self.assertEqual(tax.l10n_it_law_reference, reference)
+            self.assertEqual(html2plaintext(tax.invoice_legal_notes), reference)
             self.assertFalse(tax.l10n_it_law_reference_until_2026)
             invoice = self._create_invoice("2027-01-15", tax)
             self.assertEqual(self._get_references(invoice), [reference])
@@ -165,16 +174,18 @@ class TestTuIvaReference(TestItEdi):
         tax = self._create_custom_tax(
             name="VAT 0% esente N4",
             l10n_it_exempt_reason="N4",
-            l10n_it_law_reference="Art. 10, D.P.R. 633/1972",
+            invoice_legal_notes="Art. 10, D.P.R. 633/1972",
         )
         self.env["account.tax"]._l10n_it_tu_iva_update_law_references()
-        self.assertEqual(tax.l10n_it_law_reference, "Art. 10, D.P.R. 633/1972")
+        self.assertEqual(
+            html2plaintext(tax.invoice_legal_notes), "Art. 10, D.P.R. 633/1972"
+        )
         self.assertFalse(tax.l10n_it_law_reference_until_2026)
 
     def test_user_reference_from_2027(self):
         """The reference of a tax created by the user is used as it is."""
         tax = self._create_custom_tax(
-            l10n_it_law_reference="Art. 22, D.Lgs. 10/2026",
+            invoice_legal_notes="Art. 22, D.Lgs. 10/2026",
             l10n_it_law_reference_until_2026="Custom reference",
         )
         invoice = self._create_invoice("2027-01-15", tax)
@@ -196,13 +207,13 @@ class TestTuIvaReference(TestItEdi):
         """The update keeps the previous reference and is idempotent."""
         tax = self._create_custom_tax(
             l10n_it_exempt_reason="N1",
-            l10n_it_law_reference=OLD_N1_REFERENCE,
+            invoice_legal_notes=OLD_N1_REFERENCE,
         )
         self.env["account.tax"]._l10n_it_tu_iva_update_law_references()
-        self.assertEqual(tax.l10n_it_law_reference, NEW_N1_REFERENCE)
+        self.assertEqual(html2plaintext(tax.invoice_legal_notes), NEW_N1_REFERENCE)
         self.assertEqual(tax.l10n_it_law_reference_until_2026, OLD_N1_REFERENCE)
         self.env["account.tax"]._l10n_it_tu_iva_update_law_references()
-        self.assertEqual(tax.l10n_it_law_reference, NEW_N1_REFERENCE)
+        self.assertEqual(html2plaintext(tax.invoice_legal_notes), NEW_N1_REFERENCE)
         self.assertEqual(tax.l10n_it_law_reference_until_2026, OLD_N1_REFERENCE)
 
     def test_reference_from_the_exoneration_code(self):
@@ -213,10 +224,12 @@ class TestTuIvaReference(TestItEdi):
                     name=f"VAT 0% {tax_type}",
                     type_tax_use=tax_type,
                     l10n_it_exempt_reason="N1",
-                    l10n_it_law_reference="Esenzione art. 15",
+                    invoice_legal_notes="Esenzione art. 15",
                 )
                 self.env["account.tax"]._l10n_it_tu_iva_update_law_references()
-                self.assertEqual(tax.l10n_it_law_reference, NEW_N1_REFERENCE)
+                self.assertEqual(
+                    html2plaintext(tax.invoice_legal_notes), NEW_N1_REFERENCE
+                )
                 self.assertEqual(
                     tax.l10n_it_law_reference_until_2026, "Esenzione art. 15"
                 )
@@ -229,20 +242,24 @@ class TestTuIvaReference(TestItEdi):
             name=name,
             amount=5.0,
             l10n_it_exempt_reason="N1",
-            l10n_it_law_reference=False,
+            invoice_legal_notes=False,
         )
         self.env["account.tax"]._l10n_it_tu_iva_update_law_references()
-        self.assertEqual(tax.l10n_it_law_reference, NEW_N1_REFERENCE)
+        self.assertEqual(html2plaintext(tax.invoice_legal_notes), NEW_N1_REFERENCE)
         self.assertEqual(tax.l10n_it_law_reference_until_2026, name)
         # The wording of the document date is the one of the name up to 2026 and
         # the new one from 2027, for the modules that print the tax.
-        self.assertEqual(tax._l10n_it_tu_iva_law_reference(date(2026, 12, 31)), name)
         self.assertEqual(
-            tax._l10n_it_tu_iva_law_reference(date(2027, 1, 1)), NEW_N1_REFERENCE
+            html2plaintext(tax._l10n_it_tu_iva_law_reference(date(2026, 12, 31))),
+            name,
+        )
+        self.assertEqual(
+            html2plaintext(tax._l10n_it_tu_iva_law_reference(date(2027, 1, 1))),
+            NEW_N1_REFERENCE,
         )
         # Idempotent: the tax still cites 633 in its name.
         self.env["account.tax"]._l10n_it_tu_iva_update_law_references()
-        self.assertEqual(tax.l10n_it_law_reference, NEW_N1_REFERENCE)
+        self.assertEqual(html2plaintext(tax.invoice_legal_notes), NEW_N1_REFERENCE)
         self.assertEqual(tax.l10n_it_law_reference_until_2026, name)
 
     def test_updated_reference_is_not_rewritten(self):
@@ -257,10 +274,10 @@ class TestTuIvaReference(TestItEdi):
             tax = self._create_custom_tax(
                 name=f"Vendite 0% art. 15 DPR 633/1972 {reference}",
                 l10n_it_exempt_reason="N1",
-                l10n_it_law_reference=reference,
+                invoice_legal_notes=reference,
             )
             self.env["account.tax"]._l10n_it_tu_iva_update_law_references()
-            self.assertEqual(tax.l10n_it_law_reference, reference)
+            self.assertEqual(html2plaintext(tax.invoice_legal_notes), reference)
             self.assertFalse(tax.l10n_it_law_reference_until_2026)
 
     def test_tax_of_another_country(self):
@@ -284,11 +301,11 @@ class TestTuIvaReference(TestItEdi):
                 "type_tax_use": "sale",
                 "tax_group_id": tax_group.id,
                 "l10n_it_exempt_reason": "N1",
-                "l10n_it_law_reference": OLD_N1_REFERENCE,
+                "invoice_legal_notes": OLD_N1_REFERENCE,
             }
         )
         tax_model._l10n_it_tu_iva_update_law_references()
-        self.assertEqual(tax.l10n_it_law_reference, OLD_N1_REFERENCE)
+        self.assertEqual(html2plaintext(tax.invoice_legal_notes), OLD_N1_REFERENCE)
         self.assertFalse(tax.l10n_it_law_reference_until_2026)
 
     def test_previous_wording_already_stored(self):
@@ -296,40 +313,40 @@ class TestTuIvaReference(TestItEdi):
         wording = "Art. 15 DPR 633/1972, esenzione"
         tax = self._create_custom_tax(
             l10n_it_exempt_reason="N1",
-            l10n_it_law_reference=OLD_N1_REFERENCE,
+            invoice_legal_notes=OLD_N1_REFERENCE,
             l10n_it_law_reference_until_2026=wording,
         )
         self.env["account.tax"]._l10n_it_tu_iva_update_law_references()
-        self.assertEqual(tax.l10n_it_law_reference, NEW_N1_REFERENCE)
+        self.assertEqual(html2plaintext(tax.invoice_legal_notes), NEW_N1_REFERENCE)
         self.assertEqual(tax.l10n_it_law_reference_until_2026, wording)
 
     def test_post_init_hook(self):
         """The installation updates the taxes already in the database."""
         tax = self._create_custom_tax(
             l10n_it_exempt_reason="N1",
-            l10n_it_law_reference=OLD_N1_REFERENCE,
+            invoice_legal_notes=OLD_N1_REFERENCE,
         )
         post_init_hook(self.env)
-        self.assertEqual(tax.l10n_it_law_reference, NEW_N1_REFERENCE)
+        self.assertEqual(html2plaintext(tax.invoice_legal_notes), NEW_N1_REFERENCE)
         self.assertEqual(tax.l10n_it_law_reference_until_2026, OLD_N1_REFERENCE)
 
     def test_archived_tax_is_updated(self):
         """An archived tax is updated too: it can be restored from 2027."""
         tax = self._create_custom_tax(
             l10n_it_exempt_reason="N1",
-            l10n_it_law_reference=OLD_N1_REFERENCE,
+            invoice_legal_notes=OLD_N1_REFERENCE,
         )
         tax.active = False
         self.env["account.tax"]._l10n_it_tu_iva_update_law_references()
-        self.assertEqual(tax.l10n_it_law_reference, NEW_N1_REFERENCE)
+        self.assertEqual(html2plaintext(tax.invoice_legal_notes), NEW_N1_REFERENCE)
         self.assertEqual(tax.l10n_it_law_reference_until_2026, OLD_N1_REFERENCE)
 
     def test_user_references_are_not_merged(self):
         """Taxes with the same Natura and different references stay apart."""
-        tax_a = self._create_custom_tax(l10n_it_law_reference="Art. 22, D.Lgs. 10/2026")
+        tax_a = self._create_custom_tax(invoice_legal_notes="Art. 22, D.Lgs. 10/2026")
         tax_b = self._create_custom_tax(
             name="VAT 0% custom 2",
-            l10n_it_law_reference="Art. 5, c. 3, D.Lgs. 10/2026",
+            invoice_legal_notes="Art. 5, c. 3, D.Lgs. 10/2026",
         )
         invoice = self._create_invoice("2027-01-15", [tax_a, tax_b])
         self.assertCountEqual(
@@ -340,12 +357,12 @@ class TestTuIvaReference(TestItEdi):
     def test_same_user_reference_is_merged(self):
         """Taxes citing the same reference share one e-invoice summary."""
         tax_a = self._create_custom_tax(
-            l10n_it_law_reference="Art. 22, D.Lgs. 10/2026",
+            invoice_legal_notes="Art. 22, D.Lgs. 10/2026",
             l10n_it_law_reference_until_2026="Custom A",
         )
         tax_b = self._create_custom_tax(
             name="VAT 0% custom 2",
-            l10n_it_law_reference="Art. 22, D.Lgs. 10/2026",
+            invoice_legal_notes="Art. 22, D.Lgs. 10/2026",
             l10n_it_law_reference_until_2026="Custom B",
         )
         # Before 2027 each tax keeps its own reference, so two summaries.
